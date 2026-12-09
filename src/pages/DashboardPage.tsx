@@ -5,10 +5,10 @@ import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 
 export default function DashboardPage() {
-  const { profile, isDuena } = useAuth();
+  const { profile, isDueno } = useAuth();
 
   // El cajero/a entra directo a Ventas
-  if (profile && !isDuena) return <Navigate to="/ventas" replace />;
+  if (profile && !isDueno) return <Navigate to="/ventas" replace />;
 
   return (
     <div>

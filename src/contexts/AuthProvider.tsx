@@ -54,10 +54,10 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   }
 
-  const isDuena = profile?.rol === 'duena';
+  const isDueno = profile?.rol === 'dueno';
 
   return (
-    <AuthContext.Provider value={{ user, profile, loading, isDuena, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, profile, loading, isDueno, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

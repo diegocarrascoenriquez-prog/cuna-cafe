@@ -19,10 +19,10 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true, roles: ['duena'] },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true, roles: ['dueno'] },
   { to: '/ventas', label: 'Ventas', icon: ShoppingCart },
   { to: '/movimientos', label: 'Ingresos / Egresos', icon: ArrowLeftRight },
   { to: '/inventario', label: 'Inventario', icon: Package },
   { to: '/turnos', label: 'Turnos de caja', icon: Clock },
-  { to: '/reportes', label: 'Reportes', icon: BarChart3, roles: ['duena'] },
+  { to: '/reportes', label: 'Reportes', icon: BarChart3, roles: ['dueno'] },
 ];

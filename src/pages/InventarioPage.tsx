@@ -20,7 +20,7 @@ function normalize(row: Ingrediente): Ingrediente {
 }
 
 export default function InventarioPage() {
-  const { isDuena } = useAuth();
+  const { isDueno } = useAuth();
 
   // ── Estado ──
   const [ingredientes, setIngredientes] = useState<Ingrediente[]>([]);
@@ -163,7 +163,7 @@ export default function InventarioPage() {
             <IngredienteCard
               key={i.id}
               ingrediente={i}
-              canDelete={isDuena}
+              canDelete={isDueno}
               onAdjust={setAjusteTarget}
               onEdit={setFormTarget}
               onDelete={setDeleteTarget}

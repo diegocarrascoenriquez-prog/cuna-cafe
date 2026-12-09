@@ -1,4 +1,4 @@
-export type Rol = 'duena' | 'cajero';
+export type Rol = 'dueno' | 'cajero';
 
 export interface Profile {
   id: string;
@@ -30,6 +30,6 @@ export const UNIDADES: { value: Unidad; label: string }[] = [
 ];
 
 export const ROL_LABEL: Record<Rol, string> = {
-  duena: 'Dueña',
+  dueno: 'Dueño/a',
   cajero: 'Cajero/a',
 };

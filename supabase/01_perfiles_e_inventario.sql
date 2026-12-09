@@ -11,7 +11,7 @@
 create table if not exists public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   nombre      text not null,
-  rol         text not null default 'cajero' check (rol in ('duena', 'cajero')),
+  rol         text not null default 'cajero' check (rol in ('dueno', 'cajero')),
   activo      boolean not null default true,
   created_at  timestamptz not null default now()
 );
@@ -37,7 +37,7 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ¿El usuario actual es la dueña? (security definer evita bucles con RLS)
-create or replace function public.es_duena()
+create or replace function public.es_dueno()
 returns boolean
 language sql
 stable
@@ -46,7 +46,7 @@ set search_path = public
 as $$
   select exists (
     select 1 from public.profiles
-    where id = auth.uid() and rol = 'duena' and activo
+    where id = auth.uid() and rol = 'dueno' and activo
   );
 $$;
 
@@ -56,13 +56,13 @@ drop policy if exists "profiles_select" on public.profiles;
 create policy "profiles_select" on public.profiles
   for select to authenticated using (true);
 
-drop policy if exists "profiles_update_duena" on public.profiles;
-create policy "profiles_update_duena" on public.profiles
-  for update to authenticated using (public.es_duena()) with check (public.es_duena());
+drop policy if exists "profiles_update_dueno" on public.profiles;
+create policy "profiles_update_dueno" on public.profiles
+  for update to authenticated using (public.es_dueno()) with check (public.es_dueno());
 
 grant select, update on public.profiles to authenticated;
-revoke execute on function public.es_duena() from public, anon;
-grant execute on function public.es_duena() to authenticated;
+revoke execute on function public.es_dueno() from public, anon;
+grant execute on function public.es_dueno() to authenticated;
 
 
 -- ================================================================
@@ -96,7 +96,7 @@ create policy "ingredientes_update" on public.ingredientes
 
 drop policy if exists "ingredientes_delete" on public.ingredientes;
 create policy "ingredientes_delete" on public.ingredientes
-  for delete to authenticated using (public.es_duena());
+  for delete to authenticated using (public.es_dueno());
 
 grant select, insert, update, delete on public.ingredientes to authenticated;
 
@@ -141,5 +141,5 @@ grant execute on function public.ajustar_stock(uuid, numeric) to authenticated;
 -- correr esto (cambiando el correo) para darle el rol de dueña:
 -- ================================================================
 -- update public.profiles
---    set rol = 'duena', nombre = 'Machi'
+--    set rol = 'dueno', nombre = 'Machi'
 --  where id = (select id from auth.users where email = 'CORREO_DE_MACHI@gmail.com');
